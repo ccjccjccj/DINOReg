@@ -1,0 +1,15 @@
+torch==2.7.1
+numpy==2.3.1
+scipy
+setuptools==75.8.0
+tqdm
+coloredlogs
+easydict
+nibabel
+open3d
+scikit-learn
+einops
+ipdb
+tensorboard
+tensorboardX
+transformers==4.53.1

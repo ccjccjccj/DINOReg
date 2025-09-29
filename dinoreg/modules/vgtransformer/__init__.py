@@ -1,0 +1,5 @@
+from dinoreg.modules.vgtransformer.vgtransformer import VGTransformer, GeoTransformer, TransformerBlock
+from dinoreg.modules.vgtransformer.superpoint_matching import SuperPointMatching
+from dinoreg.modules.vgtransformer.superpoint_target import SuperPointTargetGenerator
+from dinoreg.modules.vgtransformer.point_matching import PointMatching
+from dinoreg.modules.vgtransformer.local_global_registration import LocalGlobalRegistration
