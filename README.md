@@ -40,11 +40,11 @@ The RGBD-3DMatch & RGBD-3DLoMatch datasets can be downloaded from [Google Drive]
 
 After that, you need to change the 'data.dataset_root' in 'config.py' to the actual path of the dataset.
 
-We provide data that are alreadly preprocced from the original 3DMatch dataset. If you are interested in the preprocessing of the data, please refer to 'datasets/prepare_rgbd_3dmatch.py'.
+We provide data that are alreadly preprocced from the original 3DMatch scanning data. If you are interested in the preprocessing of the data, please refer to 'datasets/prepare_rgbd_3dmatch.py'.
 
 ### Training
 
-The code for RGBD_3DMatch is in `experiments/DINOReg`. Besides, the code of the super version of DINOReg is in `experiments/DINOReg_Super`, which uses DINOv2-base as the visual backbone. Use the following command for training.
+The code for RGBD-3DMatch is in `experiments/DINOReg`. Besides, the code of the super version of DINOReg is in `experiments/DINOReg_Super`, which uses DINOv2-base as the visual backbone. Use the following command for training.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python trainval.py
@@ -54,7 +54,7 @@ The pretrained model of DINOv2 will be automatically downloaded from huggingface
 
 ### Testing
 
-Use the following command for testing.
+Use the following commands for testing.
 
 ```bash
 # RGBD-3DMatch
@@ -65,7 +65,7 @@ CUDA_VISIBLE_DEVICES=0 ./eval.sh EPOCH RGBD_3DLoMatch
 
 `EPOCH` is the epoch id.
 
-We also provide pretrained weights in `weights`, use the following command to test the pretrained weights.
+We also provide pretrained weights in `weights`, use the following commands to test the pretrained weights.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python test.py --snapshot=../../weights/dinoreg.pth.tar --benchmark=RGBD_3DMatch
@@ -78,7 +78,7 @@ Replace `RGBD_3DMatch` with `RGBD_3DLoMatch` to evaluate on RGBD_3DLoMatch.
 
 ### Data preparation
 
-We provide data that are alreadly preprocced from the original Kitti dataset. Download the data from the [Google Drive](https://drive.google.com/drive/folders/1YkZbRShvk2E2hveAh0T14OK9zARWQMVs?usp=sharing), the data should be organized as follows:
+We provide data that are alreadly preprocced from the original KITTI dataset. Download the data from the [Google Drive](https://drive.google.com/drive/folders/1YkZbRShvk2E2hveAh0T14OK9zARWQMVs?usp=sharing), the data should be organized as follows:
 
 ```text
 --Image_KITTI--metadata
@@ -115,7 +115,7 @@ CUDA_VISIBLE_DEVICES=0 ./eval.sh EPOCH
 
 `EPOCH` is the epoch id.
 
-We also provide pretrained weights in `weights`, use the following command to test the pretrained weights.
+We also provide pretrained weights in `weights`, use the following commands to test the pretrained weights.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python test.py --snapshot=../../weights/dinoreg_kitti.pth.tar
@@ -159,3 +159,5 @@ CUDA_VISIBLE_DEVICES=0 python eval.py --method=lgr
 - [DINOv2](https://github.com/facebookresearch/dinov2)
 - [transformers](https://github.com/huggingface/transformers)
 - [PREDATOR](https://github.com/prs-eth/OverlapPredator)
+- [3DMatch](https://3dmatch.cs.princeton.edu/)
+- [KITTI](https://www.cvlibs.net/datasets/kitti/)
