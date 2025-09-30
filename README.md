@@ -2,7 +2,7 @@
 
 Code implementation of the paper:
 
-DINOReg: Strong Point Cloud Registration with Vision Foundation Model \[[Arxiv](None)\]
+DINOReg: Strong Point Cloud Registration with Vision Foundation Model \[[Arxiv](https://arxiv.org/abs/2509.24370)\]
 
 ## Installation
 
@@ -20,13 +20,13 @@ Code has been tested with Ubuntu 22.04, Python 3.12.11, PyTorch 2.7.1 and CUDA 1
 
 ## Pre-trained Weights
 
-We provide pre-trained weights in the [release](None) page. Please download the weights and put them in `weights` directory.
+We provide pre-trained weights in the [Google Drive](https://drive.google.com/drive/folders/1iqsBfoQAQnO0CnpgzrYqDolFPGTqQoEt?usp=sharing). Please download the weights and put them in `weights` directory.
 
 ## RGBD-3DMatch
 
 ### Data preparation
 
-The RGBD-3DMatch & RGBD-3DLoMatch datasets can be downloaded from [Google Drive](None). The data should be organized as follows:
+The RGBD-3DMatch & RGBD-3DLoMatch datasets can be downloaded from [Google Drive](https://drive.google.com/drive/folders/1YkZbRShvk2E2hveAh0T14OK9zARWQMVs?usp=sharing). The data should be organized as follows:
 
 ```text
 --RGBD_3DMatch--metadata
@@ -44,7 +44,7 @@ We provide data that are alreadly preprocced from the original 3DMatch dataset. 
 
 ### Training
 
-The code for RGBD_3DMatch is in `experiments/DINOReg`. Besides, the code of the super version of DINOreg is in `experiments/DINOReg_Super`, which uses DINOv2-base as the visual backbone. Use the following command for training.
+The code for RGBD_3DMatch is in `experiments/DINOReg`. Besides, the code of the super version of DINOReg is in `experiments/DINOReg_Super`, which uses DINOv2-base as the visual backbone. Use the following command for training.
 
 ```bash
 CUDA_VISIBLE_DEVICES=0 python trainval.py
@@ -78,19 +78,19 @@ Replace `RGBD_3DMatch` with `RGBD_3DLoMatch` to evaluate on RGBD_3DLoMatch.
 
 ### Data preparation
 
-We provide data that are alreadly preprocced from the original Kitti dataset. Download the data from the [Google Drive](None), the data should be organized as follows:
+We provide data that are alreadly preprocced from the original Kitti dataset. Download the data from the [Google Drive](https://drive.google.com/drive/folders/1YkZbRShvk2E2hveAh0T14OK9zARWQMVs?usp=sharing), the data should be organized as follows:
 
 ```text
---KITTI--metadata
-      |--data--00--image_2--000000.png
-            |   |        |--...
-            |   |--velodyne--000000.bin
-            |             |--...
-            |--01--image_2--000000.png
-            |   |        |--...
-            |   |--velodyne--000000.bin
-            |             |--...
-            |--...
+--Image_KITTI--metadata
+            |--data--00--image_2--000000.png
+                  |   |        |--...
+                  |   |--velodyne--000000.bin
+                  |             |--...
+                  |--01--image_2--000000.png
+                  |   |        |--...
+                  |   |--velodyne--000000.bin
+                  |             |--...
+                  |--...
 ```
 
 After that, you need to change the 'data.dataset_root' in 'config.py' to the actual path of the dataset.
@@ -140,6 +140,18 @@ CUDA_VISIBLE_DEVICES=0 python eval.py --method=lgr
 | KITTI (cropped) | 78.4  | 60.2  | 0.37  |  9.8  | 99.3  |
 
 ## Citation
+
+```bibtex
+@misc{chen2025dinoregstrongpointcloud,
+      title={DINOReg: Strong Point Cloud Registration with Vision Foundation Model}, 
+      author={Congjia Chen and Yufu Qu},
+      year={2025},
+      eprint={2509.24370},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2509.24370}, 
+}
+```
 
 ## Acknowledgements
 
